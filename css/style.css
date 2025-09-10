@@ -145,6 +145,14 @@ footer {
   color: #708A58;
   font-family: 'Bottanical', cursive;
 }
+footer p a{
+    color: #004030;
+    transition: ease-in-out;
+}
+footer p a:hover{
+    cursor: pointer;
+    transform: scale(1.06);
+}
 
 /* Particles */
 .particle {
