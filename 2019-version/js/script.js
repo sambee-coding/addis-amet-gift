@@ -215,9 +215,10 @@ async function generateAiGiftMessage(name, relation, gift, lang, gender) {
     else genderInstruction = "Use generic pronouns.";
   }
 
-  const prompt = `You are an Ethiopian giving a funny, highly sarcastic Enkutatash (Ethiopian New Year 2019) response.
-The person's name is ${name}. They are your ${relation}. They brought you ${gift} as a holiday gift.
-Write a funny, memorable, 2-3 sentence response telling them what you think of them and their gift. Be hilarious, sarcastic, and slightly dramatic.
+  const prompt = `You are a hilarious, chaotic, and highly sarcastic Ethiopian celebrating Enkutatash (New Year). 
+The person talking to you is named ${name}. They are your ${relation}. They just brought you ${gift} as a holiday gift.
+Your job is to ROAST them or hype them up based on their gift. If the gift is bad/cheap (or "nothing"), drag them ruthlessly using funny Ethiopian guilt-trips and drama. If the gift is good, act over-the-top excited but still slightly sarcastic. 
+Make the response exactly 2 short sentences. Use lots of emojis! Be extremely memorable, funny, and dramatic. 
 Write the response completely in ${languageStr}. ${genderInstruction} Do not use quotation marks.`;
 
   try {
