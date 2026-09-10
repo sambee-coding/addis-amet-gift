@@ -1,4 +1,7 @@
 // 🌍 Internationalization (i18n)
+// 🧠 Gemini AI Configuration
+const GEMINI_API_KEY = "AQ.Ab8RN6KPeAbk4a2jr-wvMCaJjEy4eQH-FSW47fYVvEbNckja1A"; // Paste your free Gemini API key here!
+
 const i18n = {
   en: {
     typewriter: "✨ Happy New Year/Enkutatash 2019 ✨",
@@ -202,6 +205,40 @@ async function predictGender(name) {
   return "unknown";
 }
 
+// 🧠 Generate Gift Message using Gemini API
+async function generateAiGiftMessage(name, relation, gift, lang, gender) {
+  const languageStr = lang === 'am' ? 'Amharic' : 'English';
+  let genderInstruction = "";
+  if (lang === 'am') {
+    if (gender === 'male') genderInstruction = "Use male pronouns (አንተ, አደረሰህ).";
+    else if (gender === 'female') genderInstruction = "Use female pronouns (አንቺ, አደረሰሽ).";
+    else genderInstruction = "Use generic pronouns.";
+  }
+
+  const prompt = `You are an Ethiopian giving a funny, highly sarcastic Enkutatash (Ethiopian New Year 2019) response.
+The person's name is ${name}. They are your ${relation}. They brought you ${gift} as a holiday gift.
+Write a funny, memorable, 2-3 sentence response telling them what you think of them and their gift. Be hilarious, sarcastic, and slightly dramatic.
+Write the response completely in ${languageStr}. ${genderInstruction} Do not use quotation marks.`;
+
+  try {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.9, maxOutputTokens: 150 }
+      })
+    });
+    
+    if (!response.ok) throw new Error("API Error");
+    const data = await response.json();
+    return data.candidates[0].content.parts[0].text.trim();
+  } catch (error) {
+    console.error("Gemini AI failed, falling back...", error);
+    return null;
+  }
+}
+
 // 🎁 Gift Button Logic
 const btn = document.getElementById("giftBtn");
 const afterBox = document.getElementById("afterBox");
@@ -237,32 +274,48 @@ btn.addEventListener("click", async () => {
   
   let message = "";
   
-  // Funny Relationship logic
-  if (relation.includes("brother") || relation.includes("sister") || relation.includes("sibling") || relation.includes("ወንድም") || relation.includes("እህት")) {
-    if (relation.includes("older") || relation.includes("big") || relation.includes("ታላቅ") || relation.includes("elder")) {
-      message = getResp('olderSibling', gender).replace("$NAME", name);
-    } else if (relation.includes("younger") || relation.includes("little") || relation.includes("ታናሽ")) {
-      message = getResp('youngerSibling', gender).replace("$NAME", name);
-    } else {
-      message = getResp('genericSibling', gender).replace("$NAME", name);
+  // 🧠 Attempt to use Gemini LLM if key is provided
+  if (GEMINI_API_KEY) {
+    btn.innerText = currentLang === 'am' ? "AI እየፃፈ ነው... ✍️" : "AI is writing your response... ✍️";
+    btn.disabled = true;
+    const aiMessage = await generateAiGiftMessage(name, relation, broughtGift, currentLang, gender);
+    if (aiMessage) {
+      message = aiMessage;
     }
-  } else if (relation.includes("bestie") || relation.includes("best") || relation.includes("friend") || relation.includes("ጓደኛ") || relation.includes("ምርጥ")) {
-    message = getResp('bestie', gender);
-  } else if (relation.includes("ex") || relation.includes("enemy") || relation.includes("ጠላት")) {
-    message = getResp('enemy', gender).replace("$NAME", name);
-  } else {
-    message = getResp('general', gender).replace("$NAME", name).replace("$RELATION", relation || (currentLang === 'am' ? 'ሰው' : 'person'));
+    // Restore Button UI again after text generation
+    btn.innerText = originalBtnText;
+    btn.disabled = false;
   }
+  
+  // Fallback to keyword matcher if AI fails or no key
+  if (!message) {
+    // Funny Relationship logic
+    if (relation.includes("brother") || relation.includes("sister") || relation.includes("sibling") || relation.includes("ወንድም") || relation.includes("እህት")) {
+      if (relation.includes("older") || relation.includes("big") || relation.includes("ታላቅ") || relation.includes("elder")) {
+        message = getResp('olderSibling', gender).replace("$NAME", name);
+      } else if (relation.includes("younger") || relation.includes("little") || relation.includes("ታናሽ")) {
+        message = getResp('youngerSibling', gender).replace("$NAME", name);
+      } else {
+        message = getResp('genericSibling', gender).replace("$NAME", name);
+      }
+    } else if (relation.includes("bestie") || relation.includes("best") || relation.includes("friend") || relation.includes("ጓደኛ") || relation.includes("ምርጥ")) {
+      message = getResp('bestie', gender);
+    } else if (relation.includes("ex") || relation.includes("enemy") || relation.includes("ጠላት")) {
+      message = getResp('enemy', gender).replace("$NAME", name);
+    } else {
+      message = getResp('general', gender).replace("$NAME", name).replace("$RELATION", relation || (currentLang === 'am' ? 'ሰው' : 'person'));
+    }
 
-  // Gift logic addition
-  if (broughtGift.includes("cake") || broughtGift.includes("drink") || broughtGift.includes("beer") || broughtGift.includes("wine") || broughtGift.includes("ኬክ") || broughtGift.includes("መጠጥ")) {
-    message += getResp('giftGreat', gender).replace("$GIFT", broughtGift);
-  } else if (broughtGift.includes("myself") || broughtGift.includes("nothing") || broughtGift.includes("me") || broughtGift.includes("እኔ") || broughtGift.includes("ምንም")) {
-    message += getResp('giftMyself', gender).replace("$GIFT", broughtGift);
-  } else if (broughtGift.includes("money") || broughtGift.includes("birr") || broughtGift.includes("cash") || broughtGift.includes("ገንዘብ") || broughtGift.includes("ብር")) {
-    message += getResp('giftMoney', gender).replace("$GIFT", broughtGift);
-  } else {
-    message += getResp('giftDefault', gender).replace("$GIFT", broughtGift);
+    // Gift logic addition
+    if (broughtGift.includes("cake") || broughtGift.includes("drink") || broughtGift.includes("beer") || broughtGift.includes("wine") || broughtGift.includes("ኬክ") || broughtGift.includes("መጠጥ")) {
+      message += getResp('giftGreat', gender).replace("$GIFT", broughtGift);
+    } else if (broughtGift.includes("myself") || broughtGift.includes("nothing") || broughtGift.includes("me") || broughtGift.includes("እኔ") || broughtGift.includes("ምንም")) {
+      message += getResp('giftMyself', gender).replace("$GIFT", broughtGift);
+    } else if (broughtGift.includes("money") || broughtGift.includes("birr") || broughtGift.includes("cash") || broughtGift.includes("ገንዘብ") || broughtGift.includes("ብር")) {
+      message += getResp('giftMoney', gender).replace("$GIFT", broughtGift);
+    } else {
+      message += getResp('giftDefault', gender).replace("$GIFT", broughtGift);
+    }
   }
 
   afterBox.querySelector("p").innerText = message;
