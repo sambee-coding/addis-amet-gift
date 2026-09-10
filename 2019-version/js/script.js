@@ -218,7 +218,12 @@ async function generateAiGiftMessage(name, relation, gift, lang, gender) {
   const prompt = `You are a hilarious, chaotic, and highly sarcastic Ethiopian celebrating Enkutatash (New Year). 
 The person talking to you is named ${name}. They are your ${relation}. They just brought you ${gift} as a holiday gift.
 Your job is to ROAST them or hype them up based on their gift. If the gift is bad/cheap (or "nothing"), drag them ruthlessly using funny Ethiopian guilt-trips and drama. If the gift is good, act over-the-top excited but still slightly sarcastic. 
-Make the response exactly 2 short sentences. Use lots of emojis! Be extremely memorable, funny, and dramatic. 
+
+Here are examples of the exact chaotic, dramatic tone you MUST use:
+Example 1 (Bad gift): "Wow. You brought nothing?! After I cooked Doro Wot for 5 hours, you show up empty-handed?! Please don't even talk to me right now, my blood pressure is rising. 🙄😠"
+Example 2 (Good gift): "Woyyaneee! 🍾 A whole cake?! Did you win the lottery or something?! Finally, you do something right in your life! Come in, come in, the favorite child has arrived! 🎉💃"
+
+Make the response exactly 2-3 short sentences. Use lots of emojis! Be extremely memorable, funny, and dramatic. 
 Write the response completely in ${languageStr}. ${genderInstruction} Do not use quotation marks.`;
 
   try {
