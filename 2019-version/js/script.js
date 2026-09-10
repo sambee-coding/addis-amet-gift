@@ -4,7 +4,7 @@ const i18n = {
     typewriter: "✨ Happy New Year/Enkutatash 2019 ✨",
     captureTitle: "✨ Happy New Year/Enkutatash 2019 ✨",
     fromSamri: "🌼 From Samri 🌼",
-    btnLoading: "Consulting the AI... 🤔",
+    btnLoading: "Opening your gift... 🎁",
     btnReady: "Reveal My 2019 Gift 🎁",
     responses: {
       olderSibling: "Happy 2019 $NAME! 🥳\nAs my older sibling, you should be showering ME with gifts! Send money via Telebirr immediately! 💸",
@@ -27,7 +27,7 @@ const i18n = {
     typewriter: "✨ እንኳን አደረሳችሁ! 2019 ✨",
     captureTitle: "✨ እንኳን አደረሳችሁ! 2019 ✨",
     fromSamri: "🌼 ከሳምሪ 🌼",
-    btnLoading: "AI በማሰብ ላይ ነው... 🤔",
+    btnLoading: "ስጦታውን በመክፈት ላይ... 🎁",
     btnReady: "የ2019 ስጦታዬን አሳየኝ 🎁",
     responses: {
       olderSibling: {
