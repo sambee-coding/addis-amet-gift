@@ -1,6 +1,6 @@
 // 🌍 Internationalization (i18n)
 // 🧠 Gemini AI Configuration
-const GEMINI_API_KEY = "AIzaSyB9VPI5Wn8dcvVNA6w2wNA2G7Mpy_7nWaY"; // Paste your free Gemini API key here!
+const GEMINI_API_KEY = "AIzaSyDZUn4v0BazJ28sgj4Rd5ZQvP5vyJCQSXg"; // Paste your free Gemini API key here!
 
 const i18n = {
   en: {
@@ -221,7 +221,7 @@ Write a funny, memorable, 2-3 sentence response telling them what you think of t
 Write the response completely in ${languageStr}. ${genderInstruction} Do not use quotation marks.`;
 
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
