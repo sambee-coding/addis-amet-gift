@@ -1,6 +1,6 @@
 // 🌍 Internationalization (i18n)
 // 🧠 Gemini AI Configuration
-const GEMINI_API_KEY = "AIzaSyDZUn4v0BazJ28sgj4Rd5ZQvP5vyJCQSXg"; // Paste your free Gemini API key here!
+const GEMINI_API_KEY = ""; // Paste your free Gemini API key here!
 
 const i18n = {
   en: {
