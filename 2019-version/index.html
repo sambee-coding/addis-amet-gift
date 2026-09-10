@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New-year gift 🤗 (2019 Edition)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Top Right Controls -->
+  <div class="top-controls">
+    <div class="lang-toggle">
+      <button id="langEn" class="lang-btn active">EN</button> | <button id="langAm" class="lang-btn">AM</button>
+    </div>
+    <!-- ⭐ Star Project Button -->
+    <button id="starBtn" class="star-btn" title="Star this project if you like it!">
+      <span class="star-icon">☆</span> <span data-i18n-en="Star" data-i18n-am="ውደድ">Star</span>
+    </button>
+  </div>
+
+  <!-- The Adey Abeba background particles container -->
+  <div id="particles-bg"></div>
+
+  <section class="body-text">
+    <div id="typewriter"></div>
+  </section>
+
+  <div class="container">
+    <div class="glass-box">
+      <div class="some-questions">
+        <h2 data-i18n-en="Before you get your gift..." data-i18n-am="ስጦታዎን ከመቀበልዎ በፊት...">Before you get your gift...</h2>
+        <p data-i18n-en="Answer these honestly!" data-i18n-am="እነዚህን በእውነት ይመልሱ!">Answer these honestly!</p>
+      </div>
+
+      <section class="inputs" id="infos">
+        <label for="name" data-i18n-en="What is your name?" data-i18n-am="ስምዎ ማን ነው?">What is your name?</label>
+        <input type="text" placeholder="Your name (don't lie 😒)" data-i18n-placeholder-en="Your name (don't lie 😒)" data-i18n-placeholder-am="ስምዎ (አይዋሹ 😒)" id="name" class="name">
+
+        <label for="relation" data-i18n-en="What is your relationship with me?" data-i18n-am="ከእኔ ጋር ያለዎት ዝምድና ምንድነው?">What is your relationship with me?</label>
+        <input type="text" placeholder="e.g. Younger sis, older bro, your father, your mom" data-i18n-placeholder-en="e.g. Younger sis, older bro, your father, your mom" data-i18n-placeholder-am="ለምሳሌ ታናሽ እህት፣ ታላቅ ወንድም፣ አባት፣ እናት" id="relation" class="relation">
+
+        <label for="gift" data-i18n-en="What are you bringing for the holiday? 🍾" data-i18n-am="ለበዓሉ ምን እያመጡ ነው? 🍾">What are you bringing for the holiday? 🍾</label>
+        <input type="text" placeholder="e.g. Cake, drinks, just myself 😅" data-i18n-placeholder-en="e.g. Cake, drinks, just myself 😅" data-i18n-placeholder-am="ለምሳሌ ኬክ፣ መጠጥ፣ እኔ ራሴ 😅" id="gift" class="gift">
+
+        <div class="btn-container">
+          <button id="giftBtn" class="gift-btn" data-i18n-en="Reveal My 2019 Gift 🎁" data-i18n-am="የ2019 ስጦታዬን አሳየኝ 🎁">Reveal My 2019 Gift 🎁</button>
+        </div>
+      </section>
+
+      <div class="after" id="afterBox" style="position: relative;">
+        <div id="aiBadge" style="display: none; background: rgba(255, 255, 255, 0.2); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 15px; border: 1px solid #fbc02d; color: #fbc02d; font-weight: bold; width: fit-content; margin-left: auto; margin-right: auto; z-index: 2; position: relative;">
+          🤖 AI Detected: <span id="aiGenderText"></span>
+        </div>
+        <p style="position: relative; z-index: 1;"></p>
+        <canvas id="scratchCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; border-radius: 15px; display: none; cursor: crosshair; touch-action: none;"></canvas>
+        <div class="action-btns" id="actionBtns" style="display: none; position: relative; z-index: 4;">
+          <button id="copyBtn" class="action-btn" data-i18n-en="Copy 📋" data-i18n-am="ቅዳ 📋">Copy 📋</button>
+          <button id="downloadBtn" class="action-btn" data-i18n-en="Download ⬇️" data-i18n-am="አውርድ ⬇️">Download ⬇️</button>
+          <button id="shareBtn" class="action-btn" data-i18n-en="Share 📤" data-i18n-am="አጋራ 📤">Share 📤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-text">
+      <p>This Is Made By <strong><a href="https://t.me/Sam211622" target="_blank">Samri </a></strong>🤗 <br><small data-i18n-en="2019 Enkutatash Edition" data-i18n-am="2019 እንቁጣጣሽ እትም">2019 Enkutatash Edition</small></p>
+    </div>
+  </footer>
+
+  <!-- Hidden beautiful card layout just for capturing image -->
+  <div id="captureCard" style="position: absolute; top: -10000px; left: -10000px; width: 600px; padding: 40px; background: linear-gradient(135deg, #1b5e20, #fbc02d); color: white; text-align: center; border-radius: 20px; font-family: 'Outfit', sans-serif;">
+    <h1 id="captureTitle" style="font-size: 2.5rem; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">✨ Happy New Year/Enkutatash 2019 ✨</h1>
+    <div style="background: rgba(0, 0, 0, 0.4); padding: 35px; border-radius: 15px; border: 2px solid #fbc02d;">
+      <p id="captureText" style="font-size: 1.6rem; line-height: 1.6; white-space: pre-line; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);"></p>
+    </div>
+    <div style="margin-top: 25px; font-size: 1.4rem; font-weight: bold; color: #fbc02d;">🌼 From Samri 🌼</div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
